@@ -919,12 +919,12 @@ echo "user=$OS_USERNAME" >>  $HOME/.allas_default
 # unset variables unnecessary for token access or user/project info for the user
 # These need to be kept if you want to use openstack
 if ! $keep_password; then
- #unset OS_AUTH_URL
- unset OS_USER_DOMAIN_NAME
+ # unset OS_AUTH_URL
+ # unset OS_USER_DOMAIN_NAME
  unset OS_PASSWORD
- unset OS_REGION_NAME
- unset OS_INTERFACE
- unset OS_IDENTITY_API_VERSION
+ # unset OS_REGION_NAME
+ # unset OS_INTERFACE
+ # unset OS_IDENTITY_API_VERSION
 fi
 
 
