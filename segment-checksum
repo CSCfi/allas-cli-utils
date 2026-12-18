@@ -1,0 +1,69 @@
+#!/bin/bash
+
+# This is a utility script to help manual checksum checking when
+# Allas object has been uploaded with swift protocol and Allas
+# shows MD5 checksums for segments instead of the whole object.
+#
+# Script outputs local file's checksum(s) for file segments.
+# Default segment size is 5368709120 bytes, 5 GB
+#
+# Tested in and developed for RHEL 9.9 (Roihu) and MacOS 27.2
+
+if [ -z "$1" ]; then
+	echo "usage: $0 filename [segment_size [dd_block_count]]" >&2
+	echo "           segment_size / dd_block_count must be integer" >&2
+	echo "           also resulting dd_block_size must be ok for dd" >&2
+	exit 1
+fi
+
+segment_size=5368709120
+if [ -n "$2" ]; then
+	segment_size=$2
+fi
+dd_block_count=10
+if [ -n "$3" ]; then
+	dd_block_count=$3
+fi
+
+dd_block_size=$(echo "$segment_size $dd_block_count / p" | dc)
+test_segment_size=$(echo "$dd_block_size $dd_block_count * p" | dc)
+if [ "$segment_size" != "$test_segment_size" ]; then
+	echo "misconfigured segment_size or dd_block_count" >&2
+	exit 1
+fi
+
+stat_options='-c %s'
+md5_cmd='md5sum'
+
+os_type=$(uname -s)
+if [ "$os_type" == "Darwin" -o "$os_type" == "NetBSD" ] ; then
+	stat_options='-f %z'
+	md5_cmd='md5 -r'
+fi
+
+size=$(stat $stat_options "$1")
+
+segment_size_tmp=$segment_size
+if [ $(echo "$size $segment_size % p" | dc) -eq 0 ]; then
+	segment_size_tmp=$(echo "$segment_size 1 + p" | dc)
+fi
+
+max_rounds=$(echo "$size $segment_size_tmp / 1 + p" | dc)
+max_rounds=$(echo "$size $segment_size_tmp / p" | dc)
+
+if [ $max_rounds -eq 0 ]; then
+	echo ""
+	exit 2
+fi
+
+for ((i=0; i<=$max_rounds; i++))
+do
+	skip=$(echo "$dd_block_count $i * p" | dc)
+	dd if="$1" bs=$dd_block_size count=$dd_block_count skip=$skip 2>/dev/null \
+		| $md5_cmd | awk '{print $1}'
+
+	if [ ${PIPESTATUS[0]} -ne 0 -o $? != 0 ]; then
+		echo "ERROR. dd failed" >&2
+		exit 1
+	fi
+done
