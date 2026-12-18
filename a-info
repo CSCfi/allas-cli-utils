@@ -49,7 +49,7 @@ do
                   shift
                  ;;
              '--allas' | '-A' )
-                  mode="swfit"
+                  mode="swift"
                   shift
                  ;;
              '--s3cmd' | '--s3' | '-S' )

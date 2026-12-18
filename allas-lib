@@ -146,7 +146,7 @@ sdc_name_check(){
        problem=1
     fi
     
-    charcheck=$(echo $b | tr -d [:lower:] | tr -d [:upper:] | tr -d [:digit:] | tr -d . | tr -d \- | tr -d _ )
+    charcheck=$(echo $b | tr -d [:lower:] | tr -d [:digit:] | tr -d \- )
     
     if [[ ${#charcheck} -gt 0 ]] ; then
      #  if [[ $problem -eq 0 ]]; then
@@ -211,7 +211,7 @@ s3_name_check(){
 	    #echo "Bucket name $b is not valid:"
 	    problem=1
       #fi
-      echo "Bucket name must start with a letter or nubmer." 
+      echo "Bucket name must start with a letter or number." 
     fi
     if [[ $problem -eq 0 ]]; then
 	   echo   "OK"

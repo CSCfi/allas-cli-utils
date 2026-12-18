@@ -682,7 +682,7 @@ dmku3fKA/wrOpWntUTkkoQvknjZDisdmSwU4oFk/on0=
   fi
 
 #  #SD connect case
-#  if [[ $sdc --eq 1 ]];then
+#  if [[ $sdc -eq 1 ]];then
 #     tmp_file="${tmp_file}.c4gh" 
 #  fi
  
@@ -1249,7 +1249,7 @@ dmku3fKA/wrOpWntUTkkoQvknjZDisdmSwU4oFk/on0=
   if [[ $exitcode -ne 0 ]]; then
        echo $(date +"%d.%m.%y %H:%m:%S") $input $tot_size  $exitcode >> ${tmp_dir}/upload.log
        echo ""
-       echo "File upload for $infile failed!"
+       echo "File upload for $input failed!"
        echo "Upload summary:"
        cat ${tmp_dir}/upload.log
        rclone deletefile ${storage_server}:${bucket_name}${partial_path}/$tmp_file

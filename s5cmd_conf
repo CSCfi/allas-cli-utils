@@ -39,6 +39,7 @@ case ${#remotes[@]} in
       ;;
     1)
       remote=$remotes
+      ;;
     *)
       echo "Please select the number of the S3 connection to be activated for s5cmd."
       select remote in "${remotes[@]}" "Quit"; do

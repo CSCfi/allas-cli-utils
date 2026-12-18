@@ -217,7 +217,7 @@ if [[ $input == "" ]]; then
 fi
 
 # In case if SD Connect encryption, check that there is enough space for temporary files
-if [[ sdc -eq 1 ]]; then
+if [[ $sdc -eq 1 ]]; then
   input_size=$(du -s "$input" | awk '{print $1}')
   space_avail=$(df --output=size "$input" | tail -1)
   if [[ $input_size -gt $space_avail ]]; then
@@ -422,9 +422,9 @@ if [[ ${#failed_uploads[@]} -gt 0 ]]; then
 
 fi
 
-exit
 #Clean in case of SD Connect uplaod
-if [[ $sdc --eq 1 ]]; then
+if [[ $sdc -eq 1 ]]; then
    cd "$original_location"
    rm -rf "$tmp_root/adtb_$$/"
 fi
+exit

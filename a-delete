@@ -69,14 +69,6 @@ do
              '--s3cmd' | '--s3' | '-S' )
                   mode="s3cmd"
                   shift
-                ;;
-             '--lumi' | '-L' )
-                 mode="lumi"
-                 shift
-              ;;
-             '--s3cmd' | '--s3' | '-S' )
-                  mode="s3cmd"
-                  shift
                  ;;
 
              '--lumi' | '-L' )
@@ -245,7 +237,7 @@ if [[ $object_with_bucket == 0 ]]; then
   if [ $(echo $object_name | grep -c "${user}-${project_label}-SCRATCH" ) -eq 1 ]
   then
     object_with_bucket=(1)
-    bucket=("${user}-${project_label}-SCRATH")
+    bucket=("${user}-${project_label}-SCRATCH")
   fi
 fi
 
