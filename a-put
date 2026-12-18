@@ -275,7 +275,6 @@ do
     esac
 done
 
-
 if [[ $print_help -eq 1 ]]; then
 cat <<EOF
 This tool is used to upload data from the disk environment 
@@ -1199,8 +1198,8 @@ dmku3fKA/wrOpWntUTkkoQvknjZDisdmSwU4oFk/on0=
   #fi
 
   # check bucket name 
+  bucket_root=$(echo $bucket_name | awk -F "/" '{print $1}')
   if [[ $sdc -eq 1 ]]; then
-    bucket_root=$(echo $bucket_name | awk -F "/" '{print $1}')
     bucket_check=$(sdc_name_check $bucket_root)
     if [[ $bucket_check != "OK" ]]; then
        old_bucket=$( rclone lsd ${storage_server}: | grep -c -w $bucket_root )

@@ -7,7 +7,7 @@ user=($USER)
 #inst_root=$(dirname $(readlink -f $0))
 inst_root="$( cd "$( dirname "${BASH_SOURCE[0]}" )" >/dev/null 2>&1 && pwd )"
 
-mode="swift"
+mode="s3cmd"
 source $inst_root/a_env_conf
 source $inst_root/allas-lib
 
@@ -219,10 +219,10 @@ if [ $check_os -ne 1 ]; then
   #      echo "  $on"
   #  done
   #fi
-  if [ ${#objects[@]} -eq 0 ]; then
+  #if [ ${#objects[@]} -eq 0 ]; then
     echo "Try running command:"
     echo "   a-find $object_name"
-  fi
+  #fi
   exit 1
 else
   object_with_bucket=(1)
@@ -245,7 +245,7 @@ if [[ $object_with_bucket == 0 ]]; then
   if [ $(echo $object_name | grep -c "${user}-${project_label}-SCRATCH" ) -eq 1 ]
   then
     object_with_bucket=(1)
-    bucket=("${user}-${project_label}-HOME")
+    bucket=("${user}-${project_label}-SCRATH")
   fi
 fi
 
@@ -289,6 +289,7 @@ else
      echo ""
      echo "You can list all the available objects with command:"
      echo "   a-find"
+     exit 1
   fi
 fi
 

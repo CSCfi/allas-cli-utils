@@ -117,7 +117,11 @@ if [[ $mode == "swift" ]]; then
 fi
  
 if [[ $mode == "s3cmd" ]]; then
-  storage_server="s3allas"
+  if [[ $os_project_name == "none" ]]; then
+      storage_server="s3allas"
+  else
+      storage_server="s3allas-${os_project_name}"
+  fi
 fi 
 
 if [[ $mode == "lumi" ]]; then
